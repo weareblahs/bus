@@ -1,4 +1,4 @@
-import type { Station } from "@/lib/publicJsonTypes";
+import type { Station } from "@/lib/types";
 import type { DataCard } from "./main-interface";
 import { Card, CardContent } from "./card";
 import { useEffect, useState } from "react";

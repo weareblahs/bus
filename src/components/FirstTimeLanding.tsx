@@ -1,7 +1,7 @@
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { useQuery } from "@tanstack/react-query";
-import { retrieveAvailableProviders } from "@/lib/retrieveAvailableProviders";
-import type { Provider, Providers } from "@/lib/retrieveAvailableProviders";
+import { retrieveAvailableProviders } from "@/lib/utils";
+import type { Provider, Providers } from "@/lib/types";
 import { Button } from "./ui/button";
 import {
   AlertDialog,

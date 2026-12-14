@@ -1,6 +1,7 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import type {
+  Providers,
   RelatedRoutes,
   Routes,
   Station,
@@ -15,10 +16,13 @@ import * as GtfsRealtimeBindings from "gtfs-realtime-bindings";
 import { useVars } from "./state";
 
 // ORS is used in multiple functions
-const apiKey = import.meta.env.VITE_ORS_API_KEY;
+const apiKey = import.meta.env.VITE_ORS_API_KEY ?? "";
+const orsUrl =
+  import.meta.env.VITE_ORS_URL ?? "https://api.heigit.org/openrouteservice";
+// custom URL if available in environmental variables, else default openrouteservice API endpoint
 const ors = new ORS({
   apiKey: apiKey,
-  baseUrl: "https://api.heigit.org/openrouteservice",
+  baseUrl: orsUrl,
 });
 
 export function cn(...inputs: ClassValue[]) {
@@ -343,5 +347,16 @@ export async function getTimeLeftData(
     return [];
   } catch (e) {
     return null;
+  }
+}
+
+export async function retrieveAvailableProviders(): Promise<Providers | []> {
+  const baseUrl: string = window.location.origin;
+
+  try {
+    const availableProviders = await ky.get(`${baseUrl}/providers.json`);
+    return availableProviders.json();
+  } catch (e) {
+    return [];
   }
 }

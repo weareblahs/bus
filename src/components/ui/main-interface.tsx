@@ -18,7 +18,7 @@ import {
   type Stations,
   type Routes,
   type Station,
-} from "@/lib/publicJsonTypes";
+} from "@/lib/types";
 import {
   Select,
   SelectContent,
